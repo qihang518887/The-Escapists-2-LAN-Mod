@@ -30,7 +30,7 @@
 
 ## 发布、运行与构建
 
-发布构建 **0.5.7（LAN 协议 6：房间快照带房间序号，用于识别新房）**。两端退出游戏后，用同一份 [Escapists2.LAN.net35.dll](LanMod/Escapists2.LAN.net35.dll) 替换 [BepInEx 插件](BepInEx/plugins/Escapists2.LAN.dll)，保留安装文件名 `Escapists2.LAN.dll`。别用历史旧件 [LanMod 旧 DLL](LanMod/Escapists2.LAN.dll)，别覆盖现有 [winmm.dll](winmm.dll)。
+发布构建 **0.5.7（LAN 协议 6：房间快照带房间序号，用于识别新房）**。两端退出游戏后，用同一份 [Escapists2.LAN.dll](LanMod/Escapists2.LAN.dll) 替换 [BepInEx 插件](BepInEx/plugins/Escapists2.LAN.dll)，无需改名；[GitHub Release](https://github.com/qihang518887/The-Escapists-2-LAN-Mod/releases) 的发布资产也直接使用该文件名。别覆盖现有 [winmm.dll](winmm.dll)。
 
 Steam 登录后从主菜单操作：房主 `F9` 启动 LAN，再按 `F7` 开私人合作局；客机 `F8` 打开窗口、填 IP、`F10` 加入。放行房主 TCP `25711`。当前一份 Steam 账号不能在本机运行两个游戏实例。启动需先过「按空格键开始」；`ESCAPISTS2_LAN_AUTOHOST=1` 或 `ESCAPISTS2_LAN_AUTOJOIN=<IP>` 在主菜单后触发，`ESCAPISTS2_LAN_AUTODELAY` 控制最早触发秒数。
 
@@ -39,7 +39,7 @@ PowerShell 构建（游戏 Mono 使用 .NET 3.5 引用）：
 ```powershell
 $csc='D:\Program file\build-tools\cardreserve-hotfix\roslyn\tasks\net472\csc.exe'
 $refs=@('mscorlib','System','System.Core','UnityEngine','Assembly-CSharp','Photon3Unity3D') | ForEach-Object {"/reference:TheEscapists2_Data\Managed\$_.dll"}
-rtk proxy $csc /nologo /noconfig /nostdlib /target:library /langversion:5 /out:LanMod\Escapists2.LAN.net35.dll @refs /reference:BepInEx\core\BepInEx.dll /reference:BepInEx\core\0Harmony.dll LanMod\LanModPlugin.cs LanMod\LanSession.cs LanMod\LanGameplayPatches.cs
+rtk proxy $csc /nologo /noconfig /nostdlib /target:library /langversion:5 /out:LanMod\Escapists2.LAN.dll @refs /reference:BepInEx\core\BepInEx.dll /reference:BepInEx\core\0Harmony.dll LanMod\LanModPlugin.cs LanMod\LanSession.cs LanMod\LanGameplayPatches.cs
 rtk proxy $csc /nologo /target:exe /langversion:5 /out:LanMod\LanSessionTests.exe LanMod\LanSession.cs LanMod\LanSessionTests.cs
 rtk proxy .\LanMod\LanSessionTests.exe
 ```
