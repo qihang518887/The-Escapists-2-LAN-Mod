@@ -4,7 +4,7 @@
 
 ## 安装和使用
 
-1. 两端都退出游戏。安装 BepInEx 5.4.23.5 后，将同一份 [发布 DLL](Escapists2.LAN.net35.dll) 放入各自的 `BepInEx/plugins/`，命名为 `Escapists2.LAN.dll`，替换旧版。不要使用 [历史原型 DLL](Escapists2.LAN.dll)。0.5.7 使用协议 6，两端必须同时更新，否则握手会直接报协议不匹配。
+1. 两端都退出游戏。安装 BepInEx 5.4.23.5 后，将同一份 [发布 DLL](https://github.com/qihang518887/The-Escapists-2-LAN-Mod/releases/latest/download/Escapists2.LAN.dll) 放入各自的 `BepInEx/plugins/`，文件名保持 `Escapists2.LAN.dll`，无需改名，替换旧版。0.5.7 使用协议 6，两端必须同时更新，否则握手会直接报协议不匹配。
 2. 两端启动 Steam，使用不同账号。房主防火墙放行 TCP `25711`。
 3. 房主进主菜单，按 `F9` 启动 LAN，再按 `F7` 开私人合作局。未选监狱时会选第一个非教程战役监狱。
 4. 客机在主菜单按 `F8` 打开窗口，填写房主局域网 IP，按 `F10` 连接。若房主还没开局，客机等待房间数据；房间和蓝图就绪后由原版流程加载。入房缓存随初始状态下发，不再等进入关卡后主动请求回放。
